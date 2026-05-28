@@ -41,7 +41,7 @@ submitButton.addEventListener("click", (event) => {
   event.preventDefault(); // 폼 제출 시 새로고침 막기
 
   // 1) 유저가 입력한 글자 가져오기
-  userInputValue = userInputNum.value;
+  userInputValue = userInputNum.value.split('');
 
   // 2) game.isVaild()로 중복없는 1~9 세자리 숫자인지 검사
   // 3) 검사 통과 못하면 alert()로 경고창 띄우고 다시 입력
@@ -53,7 +53,7 @@ submitButton.addEventListener("click", (event) => {
   }
   // 4) 통과하면 game.play(정답값, 입력값) 실행
   // 배열로 처리하기로 했으니까 사용자 입력값도 문자열에서 배열로 변환 필요
-  const resultString = game.play(computerNumbers,userInputValue.split(""));
+  const resultString = game.play(computerNumbers,userInputValue);
 
   // 5) 반환된 결과를 출력
   // 정답일 경우 / 아닌 경우 분기
