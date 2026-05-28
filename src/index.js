@@ -41,7 +41,8 @@ submitButton.addEventListener("click", (event) => {
   event.preventDefault(); // 폼 제출 시 새로고침 막기
 
   // 1) 유저가 입력한 글자 가져오기
-  userInputValue = userInputNum.value.split('');
+  // split으로 문자열 배열로 바꿔주고, map(Number)로 숫자 배열로 변환
+  userInputValue = userInputNum.value.split('').map(Number);
 
   // 2) game.isVaild()로 중복없는 1~9 세자리 숫자인지 검사
   // 3) 검사 통과 못하면 alert()로 경고창 띄우고 다시 입력
@@ -58,7 +59,10 @@ submitButton.addEventListener("click", (event) => {
   // 5) 반환된 결과를 출력
   // 정답일 경우 / 아닌 경우 분기
   if (resultString === "3스트라이크") {
-    resultDiv.innerHTML = "<h3>정답!</h3>"
+    resultDiv.innerHTML = `
+      <h3>정답!</h3>
+      <p>게임을 새로 시작하시겠어요?</p>
+    `;
     reStartButton.hidden = false;
   } else {
     resultDiv.innerHTML = resultString;
