@@ -31,6 +31,7 @@ describe("구현 결과가 요구사항과 일치해야 한다.", () => {
     });
   });
 
+  // 첫 번째 테스트 케이스
   it("힌트 텍스트의 형식이 요구사항과 일치해야 한다.", () => {
     // given
     cy.stubRandomReturns([4, 2, 5]);
@@ -49,6 +50,7 @@ describe("구현 결과가 요구사항과 일치해야 한다.", () => {
     cy.get(SELECTOR.RESULT).should("have.text", "낫싱");
   });
 
+  // 두 번째 테스트 케이스
   it("잘못된 값을 입력한 경우 alert이 호출되어야 한다.", () => {
     // given
     const alertStub = cy.stub();
