@@ -1,150 +1,255 @@
-<p align="middle" >
-  <img width="200px;" src="https://github.com/woowacourse/javascript-baseball-precourse/blob/main/images/baseball_icon.png?raw=true"/>
-</p>
-<h1 align="middle">숫자 야구 게임</h1>
+# 숫자 야구 게임
 
-## 🔍 진행방식
+## 개인 목표 및 목표 달성을 위한 행동 가이드
 
-- 미션은 **기능 요구사항, 프로그래밍 요구사항, 과제 진행 요구사항** 세 가지로 구성되어 있다.
-- 세 개의 요구사항을 만족하기 위해 노력한다. 특히 기능을 구현하기 전에 기능 목록을 만들고, 기능 단위로 커밋 하는 방식으로 진행한다.
+### 미션 전체 공통 목표
 
----
+- 로직을 이해하고, AI의 도움 없이도 스스로 문제를 해결한다.
+- 문제를 해결하는 여러 가지 방안을 고민해본 후 차이점과 장단점을 비교한다.
+- 몰랐던 개념이나 새롭게 알게 된 부분을 더 깊게 찾아보고 정리한다.
+- AI와 스터디를 활용해 리팩토링한다.
 
-## 🎯 기능 요구사항
+### 이번 미션 목표
 
-기본적으로 1부터 9까지 서로 다른 수로 이루어진 3자리의 수를 맞추는 게임이다.
-
-- 같은 수가 같은 자리에 있으면 `스트라이크`, 다른 자리에 있으면 `볼`, 같은 수가 전혀 없으면 `낫싱`이란 힌트를 얻고, 그 힌트를 이용해서 먼저 상대방(컴퓨터)의 수를 맞추면 승리한다.
-  - 예) 상대방(컴퓨터)의 수가 425일 때
-    - 123을 제시한 경우 : 1스트라이크
-    - 456을 제시한 경우 : 1볼 1스트라이크
-    - 789를 제시한 경우 : 낫싱
-- 위 숫자 야구게임에서 상대방의 역할을 컴퓨터가 한다. 컴퓨터는 1에서 9까지 서로 다른 임의의 수 3개를 선택한다. 게임 플레이어는 컴퓨터가 생각하고 있는 3개의 숫자를 입력하고, 컴퓨터는 입력한 숫자에 대한 결과를 출력한다.
-- 이 같은 과정을 반복해 컴퓨터가 선택한 3개의 숫자를 모두 맞히면 게임이 종료되고, 재시작 버튼이 노출된다.
-- 게임이 종료된 후 재시작 버튼을 클릭해 게임을 다시 시작할 수 있다.
-- 사용자가 잘못된 값을 입력한 경우 `alert`으로 에러 메시지를 보여주고, 다시 입력할 수 있게 한다.
-
-<br>
-
-### 💻 실행 결과
-
-![baseball_result_gif](./images/baseball_demo.gif)
-
-<br>
+- HTML, CSS, JavaScript의 기본 문법을 알고, 미션에 적용해 체득한다.
+- 몰랐던 부분, 헷갈리는 부분, 새롭게 알게 된 사실을 파악하여 확실하게 짚고 넘어간다.
+- 1주차 미션인 기능 구현과 2주차 미션인 MVC 패턴 적용으로 나누어 README를 작성하고, 코드는 기능 및 순서별로 커밋을 통해 기록을 남긴다.
 
 ---
 
-## ✅ 프로그래밍 요구사항
+## 기능 구현 목록
 
-- `play`(컴퓨터의 랜덤 값, 유저의 입력 값) 메서드를 만들어 게임을 진행한다.
-- `play`메서드는 `String`으로 결과값을 return 한다.
-  - 스트라이크와 볼이 같이 있는 경우 볼을 먼저쓰고, 스트라이크를 쓴다.
-- `index.js`에서 아래의 function 또는 class 형태를 활용한다.
+### 1주차 미션: 숫자 야구 게임을 바닐라 JS로 기능 구현하기
 
-```javascript
-export default function BaseballGame() {
-  this.play = function (computerInputNumbers, userInputNumbers) {
-    return "결과 값 String";
-  };
-}
+2주차 미션에서 새롭게 추가한 기능은 없으므로 해당 파트는 1주차만 기록한다.
 
-export default class BaseballGame {
-  play(computerInputNumbers, userInputNumbers) {
-    return "결과 값 String";
-  }
-}
+<details>
+<summary>공통 요구사항</summary>
 
-// 예시
-play(123, 456); // '낫싱'
-play(123, 345); // '1볼'
-play(123, 432); // '2볼'
-play(123, 312); // '3볼'
-play(123, 145); // '1스트라이크'
-play(123, 134); // '1볼 1스트라이크'
-play(123, 132); // '2볼 1스트라이크'
-play(123, 124); // '2스트라이크'
-```
+1. 순수 Vanilla JS로만 구현할 것
+2. 인덴트 depth가 2를 넘지 않도록 구현할 것
+3. 함수가 한 가지 일만 하도록 최대한 작게 만들 것
+4. 변수 선언 시 `var`를 사용하지 않을 것
+5. 함수 길이가 15라인을 넘어가지 않을 것
 
-### 라이브러리
+</details>
 
-- 컴퓨터의 랜덤 값은 반드시 JavaScript의 `Math.random` 대신 [`MissionUtils` 라이브러리](https://github.com/woowacourse-projects/javascript-mission-utils#mission-utils)의 `Random.pickNumberInRange`를 사용해 구한다.
+<details>
+<summary>기능 요구사항</summary>
 
-  - `MissionUtils` 라이브러리 스크립트는 `index.html`에 이미 포함되어 전역 객체에 추가되어 있으므로, 따로 `import` 하지 않아도 구현 코드 어디에서든 사용할 수 있다.
-  - 숫자야구 게임의 세 자리 숫자를 뽑기 위한 랜덤값을 뽑을 때 `Random.pickNumberInRange`를 세 번 호출하여 한 자리 수씩 확정하는 방법으로 구한다. 한 번에 세 자리 수를 확정하는 방법은 사용하지 않으며, 이는 테스트 코드의 통과를 위함이다.
+- 1~9 중복 없는 3자리 수를 맞추는 게임
+- 컴퓨터가 1~9의 서로 다른 랜덤한 수 3개를 선택
+  - 랜덤 값은 반드시 `Random.pickNumberInRange`를 사용해 구현
+  - `MissionUtils` 라이브러리는 전역 객체에 추가되어 있으므로 `import` 하지 않아도 됨
+  - 랜덤값 세 자리는 랜덤 함수를 세 번 호출해서 한 자리 수씩 확정
+- 결과값 규칙
+  - 수 O, 자리 O : 스트라이크
+  - 수 O, 자리 X : 볼
+  - 모든 수 X : 낫싱
+- 사용자가 값을 입력하면 결과값 출력
+  - 정답이면 재시작 버튼 노출
+- 사용자가 잘못된 값을 입력한 경우 `alert`로 에러 메시지 표시 후 재입력
 
-  ```javascript
-  // ex)
-  const randomNumber = Random.pickNumberInRange(1, 9);
-  ```
+</details>
 
-### 공통 요구사항
+<details>
+<summary>프로그래밍 요구사항</summary>
 
-- 외부 라이브러리(jQuery, Lodash 등)를 사용하지 않고, 순수 Vanilla JS로만 구현한다.
-- **[Airbnb 자바스크립트 코드 컨벤션](https://github.com/airbnb/javascript)을 지키면서 프로그래밍** 한다.
-- **indent(인덴트, 들여쓰기) depth를 2가 넘지 않도록 구현**한다.
-  - 예를 들어 while문 안에 if문이 있으면 들여쓰기는 2이다.
-  - 힌트: indent(인덴트, 들여쓰기) depth를 줄이는 좋은 방법은 함수(또는 메소드)를 분리하면 된다.
-- **함수(또는 메소드)가 한 가지 일만 하도록 최대한 작게** 만들어라.
-- 변수 선언시 `var` 를 사용하지 않는다. `const` 와 `let` 을 사용한다.
-  - [const](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/const)
-  - [let](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/let)
-- `import` 문을 이용해 스크립트를 모듈화하고 불러올 수 있게 만든다.
-  - [https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/import](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/import)
-- **함수(또는 메소드)의 길이가 15라인을 넘어가지 않도록 구현한다.**
-  - 함수(또는 메소드)가 한 가지 일만 잘 하도록 구현한다.
+- `play(컴퓨터_랜덤값, 유저_입력값)` 메서드를 만들어서 게임 진행
+- `play` 메서드는 `String`으로 결과값 반환
+  - 스트라이크와 볼이 함께 있는 경우 볼 먼저 출력
 
-<br>
+</details>
 
----
+### 구현 기능 목록
 
-## 📝 과제 진행 요구사항
+**1. 확인 버튼 클릭 시**
 
-- 미션은 [javascript-baseball-precourse](https://github.com/woowacourse/javascript-baseball-precourse/) 저장소를 Fork/Clone해 시작한다.
-- **기능을 구현하기 전에 javascript-baseball-precourse/docs/README.md 파일에 구현할 기능 목록을 정리**해 추가한다.
-- **Git의 커밋 단위는 앞 단계에서 README.md 파일에 정리한 기능 목록 단위**로 추가한다.
-  - [AngularJS Commit Message Conventions](https://gist.github.com/stephenparish/9941e89d80e2bc58a153) 참고해 commit log를 남긴다.
-- 과제 진행 및 제출 방법은 [프리코스 과제 제출 문서](https://github.com/woowacourse/woowacourse-docs/tree/master/precourse) 를 참고한다.
+- 유효성 검사 후 에러 처리 (alert 표시 및 입력창 초기화)
+- 결과값 출력
+- 정답(3스트라이크) 시 재시작 버튼 노출
 
-## ✉️ 미션 제출 방법
+**2. 랜덤 정답 생성**
 
-- 미션 구현을 완료한 후 GitHub을 통해 제출해야 한다.
-  - GitHub을 활용한 제출 방법은 [프리코스 과제 제출 문서](https://github.com/woowacourse/woowacourse-docs/tree/master/precourse) 의 8번 항목까지를 참고해 제출한다.
+- `MissionUtils.Random.pickNumberInRange(1, 9)`를 세 번 호출하여 한 자리씩 확정
+- 중복 없는 3자리 배열 반환
 
-### ✔️ 테스트 실행 가이드
+**3. 결과 판별 (`play` 메서드)**
 
-- 테스트 실행에 필요한 패키지 설치를 위해 `Node.js` 버전 `14` 이상이 필요하다.
-- 다음 명령어를 입력해 패키지를 설치한다.
+- 스트라이크/볼/낫싱 판별 후 객체로 반환
 
-```bash
-// {폴더 경로}/javascript-baseball-precourse/ 에서
-npm install
-```
+**4. 유효성 검사 (`isValid` 메서드)**
 
-- 설치가 완료되었다면, 다음 명령어를 입력해 테스트를 실행한다.
+- 길이, 중복, 숫자 범위(1~9) 검사
 
-```bash
-// {폴더 경로}/javascript-baseball-precourse/ 에서
-npm run test
-```
+**5. 재시작 버튼 클릭 시**
 
-- 아래와 같은 화면이 나오며 모든 테스트가 pass한다면 성공!
-
-![테스트 결과](./images/test_result.png)
+- 정답 새로 생성, 결과창 초기화, 재시작 버튼 hidden 처리
 
 ---
 
-<br>
+## 학습 내용
 
-## 🔗 참고 링크
+### 1주차 미션: 숫자 야구 게임을 바닐라 JS로 기능 구현하기
 
-미션 진행이 어렵다면 아래 링크를 참고한다.
+**생성자 함수와 객체 (Constructor Function)**
 
-- DOM
-  - [MDN DOM](https://developer.mozilla.org/ko/docs/Web/API/Document_Object_Model/%EC%86%8C%EA%B0%9C)
-- alert
-  - [MDN alert](https://developer.mozilla.org/ko/docs/Web/API/Window/alert)
-- javascript module
-  - [module](https://ko.javascript.info/modules-intro)
-- event
-  - [이벤트](https://ko.javascript.info/introduction-browser-events)
-  - [이벤트 위임](https://ko.javascript.info/event-delegation)
+`this.play = function(...)`과 같은 생성자 함수 패턴은 단순 함수와 달리 객체를 생성한다. `BaseballGame()`을 생성자 함수로 정의하면 정답 숫자를 상태로 보관하고 `play`, `getResultNum`, `isValid` 메서드가 해당 데이터를 활용하는 캡슐화 구조를 만들 수 있다.
+
+**DOM 조작**
+
+바닐라 JS에서는 `document.querySelector`로 HTML 요소를 직접 가져와 이벤트와 상태를 수동으로 연결해야 한다. CSS 선택자 규칙에 따라 id는 `#`, class는 `.`, 태그 이름은 그대로 사용한다.
+
+`innerHTML`에 HTML 문자열을 통째로 덮어씌우는 방식으로 화면을 갱신할 수 있으며, `input` 태그의 값은 `.value`로 접근한다.
+
+**`innerHTML`로 버튼을 동적 생성 vs `hidden` 속성 or `display: none`**
+
+`innerHTML`로 버튼을 동적 생성하면 DOM에 요소가 존재하지 않는 초기 시점에 이벤트 리스너를 등록할 수 없다는 문제가 생긴다. HTML에 미리 `hidden` 속성을 부여해두거나 CSS의 `display: none`속성을 적용하면 DOM에는 존재하면서 화면에만 보이지 않으므로, 이벤트 리스너를 초기에 등록하고 필요 시 `hidden = false`로 전환하는 방식이 더 안정적이다.
+
+**`event.preventDefault()`**
+
+`<form>` 안의 버튼 클릭은 기본적으로 페이지를 새로고침한다. 이벤트 핸들러 내에서 `event.preventDefault()`를 호출하여 기본 동작을 막아야 한다.
+
+**배열 내장 메서드**
+
+- `Array.prototype.includes()`: 배열 안에 특정 값이 포함되어 있는지 `boolean`으로 반환한다. 중복 없는 랜덤 배열 생성 시 `push` 조건 검사에 활용했다.
+- `String.prototype.split('')`: 문자열을 한 글자씩 잘라 배열로 반환한다.
+- `Array.prototype.map(Number)`: 배열 요소를 숫자 타입으로 변환한다. 입력값이 문자열로 들어오므로 정답 숫자 배열과 `===` 비교 시 타입 불일치 문제를 방지하기 위해 반드시 필요하다.
+
+**`Set` 자료구조**
+
+`new Set(array)`는 중복 값을 제거한 집합을 생성한다. `.size`로 고유 요소의 수를 확인할 수 있어, 유효성 검사의 중복 검사 로직에 활용했다.
+
+**인덴트 depth 계산 기준**
+
+depth는 파일 전체가 아닌 각 함수(또는 메서드)의 블록을 기준으로 독립적으로 계산된다.
+
+**`return` 시 복수 값 반환**
+
+JavaScript에서 `return a, b` 형태는 쉼표 연산자에 의해 마지막 값만 반환된다. 복수의 값을 반환하려면 객체 `{ strike, ball }` 형태로 묶어야 하며, 호출부에서는 구조 분해 할당 `const { strike, ball } = game.play(...)`으로 값을 꺼낼 수 있다.
+
+---
+
+### 2주차 미션: 1주차 미션에서 구현한 코드에 MVC 패턴을 적용하기
+
+**MVC 패턴 개념**
+
+- **Model**: 데이터 처리 및 상태 관리 로직
+- **View**: 사용자에게 보이는 화면 (DOM 조작 코드)
+- **Controller**: 사용자 입력 처리, Model 업데이트, View 제어
+
+JavaScript에서 View는 단순한 HTML 파일이 아니라, DOM을 조작하는 JavaScript 코드를 의미한다.
+
+**역할 분리 기준**
+
+| 파일                         | 역할                                                                |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `BaseballGame.js` (Model)    | 정답 생성, 스트라이크/볼/낫싱 판별, 유효성 검사. 순수 데이터만 반환 |
+| `View.js` (View)             | DOM 요소 정의, 입력값 전달, 결과/에러 렌더링, 이벤트 바인딩         |
+| `Controller.js` (Controller) | Model과 View 객체 생성 및 연결, 흐름 제어, 결과 문자열 조립         |
+
+Controller는 HTML 구조(id, class 등)를 알아서는 안 된다. DOM에 직접 접근하는 순간 MVC의 분리 원칙이 깨진다.
+
+**콜백 함수를 통한 이벤트 바인딩**
+
+이벤트 리스너를 Controller에서 직접 등록하면 Controller가 DOM을 알아야 한다. 이를 방지하기 위해 View에 `bindSubmitEvent(handler)`와 같은 메서드를 만들고, Controller가 실행할 로직(콜백 함수)을 인자로 넘겨준다. View는 버튼 클릭 타이밍만 감지하고 실행은 Controller의 함수에 위임한다.
+
+**`this`의 사용 범위**
+
+생성자 함수 내에서 내부적으로만 사용하는 변수는 `const`로 선언하면 완전히 은닉된다. `this`로 선언하면 외부에서 접근 가능하며, `console.log(view)` 시 현재 View가 보유한 DOM 요소를 확인할 수 있어 디버깅이 편리하다. 또한 나중에 ES6 `class` 문법으로 전환할 때 `this`를 사용하는 구조가 자연스럽게 호환된다.
+
+---
+
+## 고민했던 문제와 해결 과정에서 배운 점
+
+### 1주차 미션: 숫자 야구 게임을 바닐라 JS로 기능 구현하기
+
+**파일 분리 방식**
+
+처음에는 `index.js` 하나에 모든 기능을 구현하려 했으나, `import`문을 통한 모듈화 방식을 뒤늦게 확인하여 기능별 파일 분리로 전환했다.
+
+**재시작 버튼 노출 방식**
+
+`innerHTML`로 버튼을 동적 생성하는 방법을 먼저 시도했다. 그러나 JS가 처음 실행될 때 버튼이 DOM에 존재하지 않아 이벤트 리스너 등록 타이밍이 어긋나는 문제가 발생했다. HTML에 `hidden` 속성을 미리 부여해두고 `button.hidden = false`로 전환하는 방식으로 해결했다.
+
+**낫싱만 출력되는 버그**
+
+입력값을 `split('')`으로만 처리하면 문자열 타입의 배열이 생성된다. 정답 배열은 숫자 타입이므로 `===` 비교 시 항상 불일치하여 스트라이크/볼이 0으로 나오는 문제였다. `.map(Number)`를 추가하여 타입을 일치시키는 것으로 해결했다.
+
+**유효성 검사 로직 오류**
+
+숫자 범위 검사에서 `true`를 반환하는 조건을 잘못 작성하여, 첫 번째 숫자가 유효하면 나머지를 검사하지 않고 통과시키는 문제가 발생했다. 유효성 검사 함수는 조건을 불통과할 경우 `false`를 반환하고, 모든 조건을 통과했을 때 `true`를 반환하는 구조로 수정했다.
+
+**우테코 라이브러리 호출 방법**
+
+`Random.pickNumberInRange()`로 호출했으나 동작하지 않았다. HTML에서 로드한 라이브러리는 `MissionUtils.Random`이라는 네임스페이스로 묶여 있으므로 `MissionUtils.Random.pickNumberInRange(1, 9)`로 호출해야 한다.
+
+**Cypress 테스트 오류**
+
+Cypress와 Chrome 브라우저 버전 충돌로 테스트가 실패했다. 백그라운드에서 크롬 프로세스가 잔존하여 테스트 봇의 접근을 막고 있었다. 열려 있는 창을 모두 닫고 `killall "Google Chrome"` 명령어로 프로세스를 완전히 종료한 후 재실행하여 해결했다.
+
+---
+
+### 2주차 미션: 1주차 미션에서 구현한 코드에 MVC 패턴을 적용하기
+
+**기존 코드의 MVC 역할 재검토**
+
+초기에는 `BaseballGame.js` = Model, `index.html` = View, `index.js` = Controller로 분리되어 있다고 판단했다. 그러나 JavaScript에서 View는 HTML 파일 자체가 아니라 DOM 조작 코드를 의미한다는 것을 파악했다. 기존 `index.js`가 Controller 역할과 View 역할을 함께 담당하고 있었으므로, `View.js`를 별도로 분리하는 방향으로 리팩토링했다.
+
+**Controller에서 DOM에 직접 접근하는 문제**
+
+이벤트 리스너를 Controller에서 직접 등록하면 `document.querySelector('#submit')`과 같이 HTML 구조를 Controller가 알아야 한다. 이는 MVC의 분리 원칙에 위배된다. View에 `bindSubmitEvent(handler)` 메서드를 만들어 Controller가 실행 로직을 콜백으로 넘겨주고, View는 클릭 감지만 담당하는 방식으로 해결했다.
+
+**`play` 메서드 반환값 변경**
+
+문자열 조립이 Model의 역할인지 Controller의 역할인지 고민했다. 문자열 조립은 표현 로직이므로 Controller에서 담당하는 것이 적절하다고 판단하여, `play` 메서드는 `{ strike, ball }` 객체를 반환하도록 수정하고 문자열 조립은 Controller에서 처리하도록 분리했다.
+
+---
+
+## 리팩토링
+
+### 1주차 미션: 숫자 야구 게임을 바닐라 JS로 기능 구현하기
+
+추후 스터디 이후 작성 예정.
+
+아래는 검토해볼 수 있는 부분이다.
+
+- `isValid` 함수에서 숫자 범위 검사와 `isNaN` 검사를 분리하거나, 정규식으로 간결하게 통합하는 방안 검토
+- 유효성 검사 실패 메시지를 상수로 분리하여 관리
+
+---
+
+### 2주차 미션: 1주차 미션에서 구현한 코드에 MVC 패턴을 적용하기
+
+추후 스터디 이후 작성 예정.
+
+아래는 검토해볼 수 있는 부분이다.
+
+- View의 `renderResult`에서 `"3스트라이크"` 문자열을 하드코딩으로 비교하는 부분을 상수 또는 인자(boolean)로 대체하는 방안 검토
+- Controller의 문자열 조립 로직을 별도 유틸 함수로 분리하는 방안 검토
+
+---
+
+## 과거 코드와 비교
+
+### 1주차 미션: 숫자 야구 게임을 바닐라 JS로 기능 구현하기
+
+#### 달라진 점
+
+추후 작성 예정.
+
+#### 과거 코드에서 배운 점
+
+추후 작성 예정.
+
+---
+
+### 2주차 미션: 1주차 미션에서 구현한 코드에 MVC 패턴을 적용하기
+
+#### 달라진 점
+
+추후 작성 예정.
+
+#### 과거 코드에서 배운 점
+
+추후 작성 예정.
