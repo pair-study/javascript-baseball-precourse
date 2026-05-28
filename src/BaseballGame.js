@@ -12,6 +12,8 @@ export default function BaseballGame() {
       }
     }
 
+    /* 
+    문자열 변환은 Controller의 역할
     const returnString = [];
     if (ballCnt > 0) returnString.push(`${ballCnt}볼`);
     if (strikeCnt > 0) returnString.push(`${strikeCnt}스트라이크`);
@@ -19,7 +21,10 @@ export default function BaseballGame() {
       return "낫싱";
     } else {
       return returnString.join(" ");
-    }
+    } */
+
+    // js에서는 return A,B 형태 사용 불가 - , 마지막 값만 평가 -> 객체로 묶어줘야 함.
+    return { strike: strikeCnt, ball: ballCnt };
   };
 
   // 2. 정답값 생성 (랜덤)
