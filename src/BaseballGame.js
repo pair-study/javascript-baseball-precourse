@@ -27,7 +27,7 @@ export default function BaseballGame() {
     const resultNumArr = [];
 
     while (resultNumArr.length < 3) {
-      const randomNum = Random.pickNumberInRange(1, 9);
+      const randomNum = MissionUtils.Random.pickNumberInRange(1, 9);
       if (resultNumArr.includes(randomNum) === false) {
         resultNumArr.push(randomNum);
       }
@@ -49,8 +49,12 @@ export default function BaseballGame() {
 
     // 3) 숫자 범위 검사
     for (let i = 0; i < userInputNumbers.length; i++) {
-      if (userInputNumbers[i] > 0 && userInputNumbers[i] < 10) {
-        return true;
+      if (
+        userInputNumbers[i] < 1 ||
+        userInputNumbers[i] > 9 ||
+        isNaN(userInputNumbers[i])
+      ) {
+        return false;
       }
     }
     return true;
