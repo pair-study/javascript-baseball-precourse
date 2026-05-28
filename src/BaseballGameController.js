@@ -1,11 +1,10 @@
-import BaseballGame from "./BaseballGame.js";
+import BaseballGame, { ERROR_MESSAGE } from "./BaseballGame.js";
 import BaseballGameView from "./BaseballGameView.js";
 
 export default class BaseballGameController {
   constructor() {
     this.game = new BaseballGame();
     this.view = new BaseballGameView();
-    this.computerNumbers = this.game.generateComputerNumbers();
   }
 
   // 이벤트 리스너 등록
@@ -25,14 +24,11 @@ export default class BaseballGameController {
     const input = this.view.getUserInput();
 
     if (!this.game.isValidInput(input)) {
-      this.view.showError("1~9 사이 서로 다른 숫자 3개를 입력하세요.");
+      this.view.showError(ERROR_MESSAGE);
       return;
     }
 
-    const result = this.game.play(
-      this.computerNumbers,
-      input.split("").map(Number),
-    );
+    const result = this.game.play(input.split("").map(Number));
 
     this.view.showResult(result);
 
@@ -43,7 +39,7 @@ export default class BaseballGameController {
 
   // 재시작 버튼 클릭 시
   onRestart() {
-    this.computerNumbers = this.game.generateComputerNumbers();
+    this.game.reset();
     this.view.reset();
   }
 }

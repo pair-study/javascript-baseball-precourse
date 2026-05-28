@@ -1,17 +1,23 @@
 export default class BaseballGameView {
+  constructor() {
+    this.$userInput = document.querySelector("#user-input");
+    this.$result = document.querySelector("#result");
+    this.$restartButton = document.querySelector("#game-restart-button");
+  }
+
   // 사용자 입력값 읽기
   getUserInput() {
-    return document.querySelector("#user-input").value;
+    return this.$userInput.value;
   }
 
   // 입력창 초기화
   clearInput() {
-    document.querySelector("#user-input").value = "";
+    this.$userInput.value = "";
   }
 
   // 결과 표시
   showResult(result) {
-    document.querySelector("#result").textContent = result;
+    this.$result.textContent = result;
   }
 
   // 에러 표시
@@ -21,12 +27,12 @@ export default class BaseballGameView {
 
   // 재시작 버튼 표시
   showRestartButton() {
-    document.querySelector("#game-restart-button").style.display = "block";
+    this.$restartButton.style.display = "block";
   }
 
   // 재시작 버튼 숨기기
   hideRestartButton() {
-    document.querySelector("#game-restart-button").style.display = "none";
+    this.$restartButton.style.display = "none";
   }
 
   // 화면 전체 초기화

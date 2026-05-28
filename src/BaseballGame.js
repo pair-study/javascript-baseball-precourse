@@ -1,9 +1,18 @@
+const DIGIT_COUNT = 3;
+const MIN_NUMBER = 1;
+const MAX_NUMBER = 9;
+export const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
+
 export default class BaseballGame {
+  constructor() {
+    this.computerNumbers = this.generateComputerNumbers();
+  }
+
   // 컴퓨터 숫자 3개 생성
   generateComputerNumbers() {
     const numbers = [];
-    while (numbers.length < 3) {
-      const num = MissionUtils.Random.pickNumberInRange(1, 9);
+    while (numbers.length < DIGIT_COUNT) {
+      const num = MissionUtils.Random.pickNumberInRange(MIN_NUMBER, MAX_NUMBER);
       if (!numbers.includes(num)) numbers.push(num);
     }
     return numbers;
@@ -11,15 +20,15 @@ export default class BaseballGame {
 
   // 입력값 검증
   isValidInput(input) {
-    if (input.length !== 3) return false;
+    if (input.length !== DIGIT_COUNT) return false;
     if (!/^[1-9]+$/.test(input)) return false;
-    return new Set(input.split("")).size === 3;
+    return new Set(input.split("")).size === DIGIT_COUNT;
   }
 
   // 게임 결과 계산
-  play(computerNumbers, userNumbers) {
-    const strikes = this.countStrikes(computerNumbers, userNumbers);
-    const balls = this.countBalls(computerNumbers, userNumbers);
+  play(userNumbers) {
+    const strikes = this.countStrikes(this.computerNumbers, userNumbers);
+    const balls = this.countBalls(this.computerNumbers, userNumbers);
     return this.formatResult(strikes, balls);
   }
 
@@ -46,6 +55,11 @@ export default class BaseballGame {
 
   // 게임 종료 판단
   isFinished(result) {
-    return result === "3스트라이크";
+    return result === `${DIGIT_COUNT}스트라이크`;
+  }
+
+  // 게임 재시작
+  reset() {
+    this.computerNumbers = this.generateComputerNumbers();
   }
 }
