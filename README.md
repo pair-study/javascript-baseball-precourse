@@ -1,150 +1,167 @@
-<p align="middle" >
-  <img width="200px;" src="https://github.com/woowacourse/javascript-baseball-precourse/blob/main/images/baseball_icon.png?raw=true"/>
-</p>
-<h1 align="middle">숫자 야구 게임</h1>
+# ⚾ 숫자 야구 게임 미션
 
-## 🔍 진행방식
+## 🎯 개인 목표 및 목표 달성을 위한 행동 가이드
 
-- 미션은 **기능 요구사항, 프로그래밍 요구사항, 과제 진행 요구사항** 세 가지로 구성되어 있다.
-- 세 개의 요구사항을 만족하기 위해 노력한다. 특히 기능을 구현하기 전에 기능 목록을 만들고, 기능 단위로 커밋 하는 방식으로 진행한다.
+이번 미션을 통해 다음과 같은 학습 경험들을 쌓는 것을 목표로 한다.
 
----
+**1. MVC 패턴 이해 및 적용**
 
-## 🎯 기능 요구사항
+Model, View, Controller 역할 명확히 구분하여 설계하기
 
-기본적으로 1부터 9까지 서로 다른 수로 이루어진 3자리의 수를 맞추는 게임이다.
+**2. 제공된 Cypress 테스트 코드 분석 및 이해**
 
-- 같은 수가 같은 자리에 있으면 `스트라이크`, 다른 자리에 있으면 `볼`, 같은 수가 전혀 없으면 `낫싱`이란 힌트를 얻고, 그 힌트를 이용해서 먼저 상대방(컴퓨터)의 수를 맞추면 승리한다.
-  - 예) 상대방(컴퓨터)의 수가 425일 때
-    - 123을 제시한 경우 : 1스트라이크
-    - 456을 제시한 경우 : 1볼 1스트라이크
-    - 789를 제시한 경우 : 낫싱
-- 위 숫자 야구게임에서 상대방의 역할을 컴퓨터가 한다. 컴퓨터는 1에서 9까지 서로 다른 임의의 수 3개를 선택한다. 게임 플레이어는 컴퓨터가 생각하고 있는 3개의 숫자를 입력하고, 컴퓨터는 입력한 숫자에 대한 결과를 출력한다.
-- 이 같은 과정을 반복해 컴퓨터가 선택한 3개의 숫자를 모두 맞히면 게임이 종료되고, 재시작 버튼이 노출된다.
-- 게임이 종료된 후 재시작 버튼을 클릭해 게임을 다시 시작할 수 있다.
-- 사용자가 잘못된 값을 입력한 경우 `alert`으로 에러 메시지를 보여주고, 다시 입력할 수 있게 한다.
+제공된 테스트 코드에 쓰인 키워드들을 공식 문서에서 검색하여 동작 방식 파악하기
 
-<br>
+**3. 단일 책임 원칙(SRP) 실천**
 
-### 💻 실행 결과
-
-![baseball_result_gif](./images/baseball_demo.gif)
-
-<br>
+- 함수 하나당 코드 길이를 최대 15줄로 엄격히 제한하기
+- 코드의 들여쓰기(depth)가 2를 넘지 않도록 로직 분리하기
 
 ---
 
-## ✅ 프로그래밍 요구사항
+## 📝 기능 구현 목록
 
-- `play`(컴퓨터의 랜덤 값, 유저의 입력 값) 메서드를 만들어 게임을 진행한다.
-- `play`메서드는 `String`으로 결과값을 return 한다.
-  - 스트라이크와 볼이 같이 있는 경우 볼을 먼저쓰고, 스트라이크를 쓴다.
-- `index.js`에서 아래의 function 또는 class 형태를 활용한다.
+**1. 게임 초기화**
+
+컴퓨터는 1~9 사이의 서로 다른 임의의 수 3개를 생성한다.
+
+**2. 사용자 입력 및 유효성 검증**
+
+- 사용자로부터 3자리 숫자를 입력받는다.
+- 입력값의 유효성을 검증한다.
+  - 3자리 숫자인가?
+  - 숫자만 포함되어 있는가? (문자나 공백이 없는지)
+  - 0을 포함하지 않는 1~9 사이의 숫자인가?
+  - 중복된 숫자가 없는가?
+- 입력값이 유효하지 않은 경우, `alert`를 이용해 에러 메시지를 표시하고 다시 입력할 수 있게 한다.
+
+**3. 게임 로직 계산**
+
+- 컴퓨터 숫자와 사용자의 입력값을 비교하여 볼과 스트라이크 개수를 계산한다.
+- 스트라이크 개수를 기반으로 게임 종료 여부(3스트라이크)를 판단한다.
+
+**4. 결과 렌더링 및 재시작**
+
+- 계산된 결과를 요구사항에 맞는 텍스트 형태(예: `1볼 1스트라이크`, `낫싱`)로 포맷한다.
+- 포맷된 결과를 화면에 출력한다.
+- 게임 종료 시, 게임 재시작 버튼을 화면에 노출한다.
+- 게임 재시작 버튼을 클릭하면 화면을 초기화하고, 새로운 임의의 수 3개를 생성하여 게임을 처음부터 다시 시작한다.
+
+---
+
+## 📚 학습 내용
+
+**1. MVC 패턴**
+
+| 구성 요소 | 역할 |
+|---|---|
+| **Model** | 데이터와 비즈니스 로직 관리 |
+| **View** | 레이아웃과 화면(DOM) 처리 |
+| **Controller** | 모델과 뷰로 명령 전달 |
+
+
+**2. 자바스크립트의 객체 생성 방식 (생성자 함수 vs ES6 클래스)**
+
+**생성자 함수** — 과거에 클래스 문법이 없을 때 객체 지향을 모방하기 위해 사용하던 방식
+
+> **단점 (메모리 낭비):** `new` 키워드로 객체를 생성할 때마다 내부의 함수가 메모리에 중복해서 생성된다.
 
 ```javascript
 export default function BaseballGame() {
-  this.play = function (computerInputNumbers, userInputNumbers) {
-    return "결과 값 String";
+  this.play = function (computerNumbers, userInputNumbers) {
+    return "결과 값";
   };
 }
+```
 
+**ES6 클래스** — 최신 자바스크립트 표준 문법으로, 객체 지향 프로그래밍을 더 직관적이게 구현할 수 있게 해주는 문법
+
+> **장점 (프로토타입과 메모리 효율):** 클래스 내부에 선언된 메서드는 객체가 생성될 때마다 복사되는 것이 아니라, 자바스크립트의 프로토타입이라는 공용 공간에 단 한 번만 저장된다. 이후 생성된 모든 객체가 이 프로토타입의 메서드를 공유해서 사용하므로 메모리를 효율적으로 관리할 수 있다.
+
+```javascript
 export default class BaseballGame {
-  play(computerInputNumbers, userInputNumbers) {
-    return "결과 값 String";
+  play(computerNumbers, userInputNumbers) {
+    return "결과 값";
   }
 }
-
-// 예시
-play(123, 456); // '낫싱'
-play(123, 345); // '1볼'
-play(123, 432); // '2볼'
-play(123, 312); // '3볼'
-play(123, 145); // '1스트라이크'
-play(123, 134); // '1볼 1스트라이크'
-play(123, 132); // '2볼 1스트라이크'
-play(123, 124); // '2스트라이크'
 ```
 
-### 라이브러리
+**3. E2E 테스트**
 
-- 컴퓨터의 랜덤 값은 반드시 JavaScript의 `Math.random` 대신 [`MissionUtils` 라이브러리](https://github.com/woowacourse-projects/javascript-mission-utils#mission-utils)의 `Random.pickNumberInRange`를 사용해 구한다.
-
-  - `MissionUtils` 라이브러리 스크립트는 `index.html`에 이미 포함되어 전역 객체에 추가되어 있으므로, 따로 `import` 하지 않아도 구현 코드 어디에서든 사용할 수 있다.
-  - 숫자야구 게임의 세 자리 숫자를 뽑기 위한 랜덤값을 뽑을 때 `Random.pickNumberInRange`를 세 번 호출하여 한 자리 수씩 확정하는 방법으로 구한다. 한 번에 세 자리 수를 확정하는 방법은 사용하지 않으며, 이는 테스트 코드의 통과를 위함이다.
-
-  ```javascript
-  // ex)
-  const randomNumber = Random.pickNumberInRange(1, 9);
-  ```
-
-### 공통 요구사항
-
-- 외부 라이브러리(jQuery, Lodash 등)를 사용하지 않고, 순수 Vanilla JS로만 구현한다.
-- **[Airbnb 자바스크립트 코드 컨벤션](https://github.com/airbnb/javascript)을 지키면서 프로그래밍** 한다.
-- **indent(인덴트, 들여쓰기) depth를 2가 넘지 않도록 구현**한다.
-  - 예를 들어 while문 안에 if문이 있으면 들여쓰기는 2이다.
-  - 힌트: indent(인덴트, 들여쓰기) depth를 줄이는 좋은 방법은 함수(또는 메소드)를 분리하면 된다.
-- **함수(또는 메소드)가 한 가지 일만 하도록 최대한 작게** 만들어라.
-- 변수 선언시 `var` 를 사용하지 않는다. `const` 와 `let` 을 사용한다.
-  - [const](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/const)
-  - [let](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/let)
-- `import` 문을 이용해 스크립트를 모듈화하고 불러올 수 있게 만든다.
-  - [https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/import](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/import)
-- **함수(또는 메소드)의 길이가 15라인을 넘어가지 않도록 구현한다.**
-  - 함수(또는 메소드)가 한 가지 일만 잘 하도록 구현한다.
-
-<br>
+E2E 테스트는 End To End 테스트의 약자로 애플리케이션의 흐름을 처음부터 끝까지 테스트하는 것을 의미한다. E2E 테스트 과정에서는 실제 사용자의 시나리오를 테스트함으로써 애플리케이션의 동작을 테스트하게 되고, 이 테스트를 통과함으로써 애플리케이션의 무결성을 증명할 수 있게 된다.
 
 ---
 
-## 📝 과제 진행 요구사항
+## 🤔 고민했던 문제와 해결 과정에서 배운 점
 
-- 미션은 [javascript-baseball-precourse](https://github.com/woowacourse/javascript-baseball-precourse/) 저장소를 Fork/Clone해 시작한다.
-- **기능을 구현하기 전에 javascript-baseball-precourse/docs/README.md 파일에 구현할 기능 목록을 정리**해 추가한다.
-- **Git의 커밋 단위는 앞 단계에서 README.md 파일에 정리한 기능 목록 단위**로 추가한다.
-  - [AngularJS Commit Message Conventions](https://gist.github.com/stephenparish/9941e89d80e2bc58a153) 참고해 commit log를 남긴다.
-- 과제 진행 및 제출 방법은 [프리코스 과제 제출 문서](https://github.com/woowacourse/woowacourse-docs/tree/master/precourse) 를 참고한다.
+**1. 제공된 `index.html` 수정 여부와 진입점 `src/index.js` 설계**
 
-## ✉️ 미션 제출 방법
+**고민했던 점**
 
-- 미션 구현을 완료한 후 GitHub을 통해 제출해야 한다.
-  - GitHub을 활용한 제출 방법은 [프리코스 과제 제출 문서](https://github.com/woowacourse/woowacourse-docs/tree/master/precourse) 의 8번 항목까지를 참고해 제출한다.
+처음에는 초기에 제공된 `index.html`을 임의로 수정해도 되는지 확신이 서지 않았다. `index.html` 내에 `<script type="module" src="src/index.js"></script>`로 진입점이 설정되어 있어서 이 파일을 생성했고, 이 파일을 활용해서 애플리케이션을 어떻게 동작시켜야 할지 막막했다.
 
-### ✔️ 테스트 실행 가이드
+**해결 과정 및 배운 점**
 
-- 테스트 실행에 필요한 패키지 설치를 위해 `Node.js` 버전 `14` 이상이 필요하다.
-- 다음 명령어를 입력해 패키지를 설치한다.
+기능을 구현하고 MVC 패턴을 적용하는 과정에서, `index.html`의 수정은 자연스럽게 필요했다.
 
-```bash
-// {폴더 경로}/javascript-baseball-precourse/ 에서
-npm install
-```
+- `<div id="result">` 초기 텍스트 제거: 게임 시작 시 아직 아무런 입력도 하지 않았는데 결과가 표시되는 것은 잘못된 초기 상태이므로, 빈 값으로 수정했다.
+- `<button id="submit">`에 `type="button"` 추가: 확인 버튼을 클릭하니 결과가 즉시 사라지는 문제가 발생했다. `form` 태그 안에 있는 `button`의 기본 타입은 `submit`이라서 버튼을 클릭하면 폼이 제출되면서 페이지가 새로고침된다는 사실을 알게 되었다. 타입을 버튼으로 지정하면 폼 제출 동작이 일어나지 않아서 문제를 해결할 수 있다.
+- `<button id="game-restart-button">`에 `style="display:none"` 추가: 페이지 로드 시부터 재시작 버튼이 노출되어 있으므로 숨길 수 있도록 수정했다.
 
-- 설치가 완료되었다면, 다음 명령어를 입력해 테스트를 실행한다.
+<br></br>
 
-```bash
-// {폴더 경로}/javascript-baseball-precourse/ 에서
-npm run test
-```
+**2. MVC 패턴에 따른 파일 분리 및 네이밍 규칙**
 
-- 아래와 같은 화면이 나오며 모든 테스트가 pass한다면 성공!
+**고민했던 점**
 
-![테스트 결과](./images/test_result.png)
+MVC 패턴의 이론적인 개념을 학습한 후, 이를 실제 코드로 구현할 때 파일들을 어떤 기준으로 나누고 이름을 어떻게 지어야 할지 고민이 깊었다.
+
+**해결 과정 및 배운 점**
+
+각 파일이 명확한 역할을 수행하도록 다음과 같이 4개의 파일로 분리하고 네이밍했다.
+
+| 파일 | 역할 |
+|---|---|
+| `BaseballGame.js` (Model) | 게임의 핵심 비즈니스 로직과 데이터 검증 담당 |
+| `BaseballGameView.js` (View) | 사용자에게 보여지는 화면의 렌더링과 UI 조작 전담 |
+| `BaseballGameController.js` (Controller) | Model과 View를 연결하는 중재자이자 애플리케이션의 흐름 제어 |
+| `index.js` (Entry Point) | 애플리케이션의 진입점 역할 |
+
+![MVC 패턴 다이어그램](mvc.png)
+
+<br></br>
+
+
+**3. ES6 클래스를 사용해서 코드를 작성했을 때의 장점 체감**
+
+**고민했던 점**
+
+자바스크립트의 객체 생성 방식인 생성자 함수와 클래스 중에서 어떤 방법으로 코드를 작성할지 고민했다. 이번 미션에서는 클래스를 도입했을 때의 장점을 체감하고 싶어서 클래스를 활용하기로 결정했다.
+
+**해결 과정 및 배운 점**
+
+코드를 `BaseballGame`, `BaseballGameView`, `BaseballGameController` 3개의 클래스로 나누어 구현했다. 각 클래스가 자신의 역할에만 집중하는 구조가 자연스럽게 만들어졌고, 클래스 문법과 MVC 패턴이 잘 맞는 방식이라고 느꼈다.
 
 ---
 
-<br>
+## 🛠 리팩토링 (Refactoring)
 
-## 🔗 참고 링크
+**1. 매직 넘버 상수화**
 
-미션 진행이 어렵다면 아래 링크를 참고한다.
+- **이유:** 코드 내에 하드코딩된 숫자는 코드를 처음 보는 사람에게 의미가 직관적으로 와닿지 않는다.
+- **개선:** `DIGIT_COUNT = 3`과 같이 의미를 담은 상수로 분리하여 코드의 가독성을 향상시켰다.
 
-- DOM
-  - [MDN DOM](https://developer.mozilla.org/ko/docs/Web/API/Document_Object_Model/%EC%86%8C%EA%B0%9C)
-- alert
-  - [MDN alert](https://developer.mozilla.org/ko/docs/Web/API/Window/alert)
-- javascript module
-  - [module](https://ko.javascript.info/modules-intro)
-- event
-  - [이벤트](https://ko.javascript.info/introduction-browser-events)
-  - [이벤트 위임](https://ko.javascript.info/event-delegation)
+**2. 비즈니스 데이터의 소유권 이동 (Controller ➔ Model)**
+
+- **이유:** 초기 설계에서는 게임의 정답인 컴퓨터 숫자를 `BaseballGameController`가 생성하고 보관했다. 하지만 컴퓨터 숫자는 게임의 핵심 비즈니스 데이터이므로 모델이 직접 관리하는 것이 MVC 패턴과 객체 지향 원칙에 더 부합한다고 판단했다.
+- **개선:** 컴퓨터 숫자를 생성하고 상태를 보관하는 책임을 Model의 `constructor` 내부로 이동시켰다. 이로써 모델은 컨트롤러가 정답을 주입해 주지 않아도 스스로 정답을 알고 로직을 처리할 수 있게 되어 캡슐화를 이룰 수 있다.
+
+**3. View의 DOM 엘리먼트 캐싱 (성능 및 구조 개선)**
+
+- **이유:** 기존 `BaseballGameView`는 메서드가 호출될 때마다 `document.querySelector`를 사용하여 매번 DOM 트리를 탐색했다. 이는 불필요한 연산을 반복하게 만든다.
+- **개선:** `BaseballGameView`에 `constructor`를 추가하여 객체가 최초 생성될 때 필요한 DOM 요소들을 한 번만 탐색하여 인스턴스의 속성으로 저장하도록 수정했다.
+
+**4. 에러 메시지를 Model의 상수로 이동**
+
+- **이유:** 에러 메시지의 내용("1~9 사이", "서로 다른 숫자", "3개")은 유효성 검사 규칙에서 비롯된 것으로, 비즈니스 로직에 해당한다. 이를 Controller가 문자열로 직접 보유하는 것은 관심사 분리 원칙에 맞지 않는다.
+- **개선:** `ERROR_MESSAGE` 상수를 `BaseballGame.js`에 정의하고 `export`하여 Controller가 이를 `import`해서 사용하도록 수정했다.
