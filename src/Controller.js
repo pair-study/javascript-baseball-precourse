@@ -42,9 +42,10 @@ view.bindSubmitEvent(() => {
   if (strike > 0) returnStringArr.push(`${strike}스트라이크`);
 
   // 최종 문자열
-  const finalResultString = "";
-  if (finalResultString.length === 0) {
-    ("낫싱");
+  // 값을 변경해야하므로 let으로 선언해야 함
+  let finalResultString = "";
+  if (returnStringArr.length === 0) {
+    finalResultString = "낫싱";
   } else {
     finalResultString = returnStringArr.join(" ");
   }
