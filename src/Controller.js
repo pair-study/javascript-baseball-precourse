@@ -2,8 +2,9 @@
 import BaseballGame from "./BaseballGame.js";
 import View from "./View.js";
 
-// 게임 객체 생성
+// 게임 객체 생성 및 뷰 인스턴스 생성
 const game = new BaseballGame();
+const view = new View();
 
 // 정답 데이터 저장할 공간 생성
 let computerNumbers = [];
@@ -12,23 +13,23 @@ let computerNumbers = [];
 function initGame() {
   // 정답 교체
   computerNumbers = game.getResultNum();
-  View.resetGame();
+  view.resetGame();
 }
 
 // 처음 시작 할 때 한 번 실행
 initGame();
 
 // 재시작 버튼 클릭 이벤트 리스너
-View.bindResetEvent(initGame);
+view.bindResetEvent(initGame);
 
 // 확인 버튼 클릭 이벤트 리스너
-View.bindSubmitEvent(() => {
+view.bindSubmitEvent(() => {
   // 문자열 배열로 바꿔주기
-  const userInputValue = View.getInputValue.split("").map(Number);
+  const userInputValue = view.getInputValue.split("").map(Number);
 
   // 유효값 검사 후 에러처리
   if (game.isVaild(userInputValue) === false) {
-    View.renderError("1~9까지의 수를 중복없이 3개 입력해주세요.");
+    view.renderError("1~9까지의 수를 중복없이 3개 입력해주세요.");
     return;
   }
   // 통과 시 게임 실행
@@ -49,5 +50,5 @@ View.bindSubmitEvent(() => {
   }
 
   // 반환 결과 출력
-  View.renderResult(finalResultString);
+  view.renderResult(finalResultString);
 });
