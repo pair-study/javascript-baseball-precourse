@@ -25,8 +25,14 @@ export default class BaseballGame {
     return new Set(input.split("")).size === DIGIT_COUNT;
   }
 
+  // 입력값 가공
+  parseInput(input) {
+    return input.split("").map(Number);
+  }
+
   // 게임 결과 계산
-  play(userNumbers) {
+  play(input) {
+    const userNumbers = this.parseInput(input);
     const strikes = this.countStrikes(this.computerNumbers, userNumbers);
     const balls = this.countBalls(this.computerNumbers, userNumbers);
     return this.formatResult(strikes, balls);

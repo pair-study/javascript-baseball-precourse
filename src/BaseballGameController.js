@@ -28,7 +28,7 @@ export default class BaseballGameController {
       return;
     }
 
-    const result = this.game.play(input.split("").map(Number));
+    const result = this.game.play(input);
 
     this.view.showResult(result);
 
