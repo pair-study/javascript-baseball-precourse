@@ -1,7 +1,7 @@
 export default function View() {
   // 이벤트가 필요한 HTML 요소(DOM) 정의
   // 입력창, 확인 버튼, 결과를 보여줄 공간
-  this.$userInputNum = document.querySelector("#user-input");
+  this.$userInput = document.querySelector("#user-input");
   this.$submitButton = document.querySelector("#submit");
   this.$resultDiv = document.querySelector("#result");
   this.$restartButton = document.querySelector("#game-restart-button");
@@ -10,14 +10,14 @@ export default function View() {
   this.getInputValue = function () {
     // 데이터 가공은 컨트롤러가 함.
     // 내부 변수가 아니기 때문에 여기서도 this. 필요
-    return this.$userInputNum.value;
+    return this.$userInput.value;
   };
 
   // 에러 처리 - alert()
   this.renderError = function (errMessage) {
     alert(errMessage);
-    this.$userInputNum.value = ""; // 입력창 비우기
-    this.$userInputNum.focus(); // 커서 깜빡임
+    this.$userInput.value = ""; // 입력창 비우기
+    this.$userInput.focus(); // 커서 깜빡임
   };
 
   // 정답이 아닐 경우
@@ -36,7 +36,7 @@ export default function View() {
 
   // 초기화 화면 세팅 (정답값 받아오는 건 컨트롤러 역할)
   this.resetGame = function () {
-    this.$userInputNum.value = "";
+    this.$userInput.value = "";
     this.$resultDiv.innerHTML = "";
     this.$restartButton.hidden = true;
   };

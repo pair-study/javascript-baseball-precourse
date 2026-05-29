@@ -6,14 +6,14 @@ export const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하�
 
 export default function BaseballGame() {
   // 1. 스트라이크, 볼, 낫싱 판별
-  this.play = function (computerInputNumbers, userInputNumbers) {
+  this.play = function (computerNumbers, userNumbers) {
     let strikeCnt = 0;
     let ballCnt = 0;
 
     for (let i = 0; i < DIGIT_COUNT; i++) {
-      if (userInputNumbers[i] === computerInputNumbers[i]) {
+      if (userNumbers[i] === computerNumbers[i]) {
         strikeCnt++;
-      } else if (computerInputNumbers.includes(userInputNumbers[i])) {
+      } else if (computerNumbers.includes(userNumbers[i])) {
         ballCnt++;
       }
     }
@@ -31,19 +31,19 @@ export default function BaseballGame() {
 
   // 2. 정답값 생성 (랜덤)
   this.getResultNum = function () {
-    const resultNumArr = [];
+    const resultNumbers = [];
 
-    while (resultNumArr.length < DIGIT_COUNT) {
+    while (resultNumbers.length < DIGIT_COUNT) {
       const randomNum = MissionUtils.Random.pickNumberInRange(MIN_NUM, MAX_NUM);
-      if (resultNumArr.includes(randomNum) === false) {
-        resultNumArr.push(randomNum);
+      if (resultNumbers.includes(randomNum) === false) {
+        resultNumbers.push(randomNum);
       }
     }
-    return resultNumArr;
+    return resultNumbers;
   };
 
   // 3. 유효값 판별 (userInputValue 타입: 문자열)
-  this.isVaild = function (userInputValue) {
+  this.isValid = function (userInputValue) {
     // 1) 길이 검사
     if (userInputValue.length !== DIGIT_COUNT) {
       return false;
@@ -60,10 +60,8 @@ export default function BaseballGame() {
   };
 
   // 4. 게임 종료 판단
-  this.isFinished = function (computerInputNumbers, userInputNumbers) {
+  this.isFinished = function (computerNumbers, userNumbers) {
     // 두 배열의 모든 요소와 인덱스가 일치하는지 데이터로만 판별
-    return computerInputNumbers.every(
-      (num, index) => num === userInputNumbers[index],
-    );
+    return computerNumbers.every((num, index) => num === userNumbers[index]);
   };
 }

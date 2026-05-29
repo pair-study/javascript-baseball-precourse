@@ -10,17 +10,17 @@ const view = new View();
 let computerNumbers = [];
 
 // 초기화 함수
-function initGame() {
+function startGame() {
   // 정답 교체
   computerNumbers = game.getResultNum();
   view.resetGame();
 }
 
 // 처음 시작 할 때 한 번 실행
-initGame();
+startGame();
 
 // 재시작 버튼 클릭 이벤트 리스너
-view.bindResetEvent(initGame);
+view.bindResetEvent(startGame);
 
 // 확인 버튼 클릭 이벤트 리스너
 view.bindSubmitEvent(() => {
@@ -28,7 +28,7 @@ view.bindSubmitEvent(() => {
   const userInputValue = view.getInputValue();
 
   // 유효값 검사 후 에러처리
-  if (game.isVaild(userInputValue) === false) {
+  if (game.isValid(userInputValue) === false) {
     view.renderError(ERROR_MESSAGE);
     return;
   }
