@@ -36,9 +36,13 @@ view.bindSubmitEvent(() => {
   // 숫자 배열로 바꿔주기 (입력값 형식 가공)
   const userNumbers = userInputValue.split("").map(Number);
 
-  // 통과 시 게임 실행
+  // 통과 시 게임 실행 -> 결과값 받아오기
   const resultString = game.play(computerNumbers, userNumbers);
 
-  // 반환 결과 출력
-  view.renderResult(resultString);
+  // 결과 출력
+  if (game.isFinished(computerNumbers, userNumbers)) {
+    view.renderSuccess;
+  } else {
+    view.renderResult(resultString);
+  }
 });

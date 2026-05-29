@@ -20,17 +20,18 @@ export default function View() {
     this.$userInputNum.focus(); // 커서 깜빡임
   };
 
-  // 컨트롤러가 넘겨준 결과(3스트라이크)를 화면에 그리기
+  // 정답이 아닐 경우
   this.renderResult = function (resultString) {
-    if (resultString === "3스트라이크") {
-      this.$resultDiv.innerHTML = `
+    this.$resultDiv.innerHTML = resultString;
+  };
+
+  // 정답일 경우
+  this.renderSuccess = function () {
+    this.$resultDiv.innerHTML = `
       <h3>정답!</h3>
       <p>게임을 새로 시작하시겠어요?</p>
     `;
-      this.$restartButton.hidden = false;
-    } else {
-      this.$resultDiv.innerHTML = resultString;
-    }
+    this.$restartButton.hidden = false;
   };
 
   // 초기화 화면 세팅 (정답값 받아오는 건 컨트롤러 역할)

@@ -58,4 +58,12 @@ export default function BaseballGame() {
     // 3) 중복 제거 (Set)
     return new Set(userInputValue.split("")).size === DIGIT_COUNT;
   };
+
+  // 4. 게임 종료 판단
+  this.isFinished = function (computerInputNumbers, userInputNumbers) {
+    // 두 배열의 모든 요소와 인덱스가 일치하는지 데이터로만 판별
+    return computerInputNumbers.every(
+      (num, index) => num === userInputNumbers[index],
+    );
+  };
 }
