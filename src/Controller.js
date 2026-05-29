@@ -37,23 +37,8 @@ view.bindSubmitEvent(() => {
   const userNumbers = userInputValue.split("").map(Number);
 
   // 통과 시 게임 실행
-  // 객체로 결과 받아옴
-  const { strike, ball } = game.play(computerNumbers, userNumbers);
-
-  // 받아온 숫자 데이터 기반 텍스트 조립
-  const returnStringArr = [];
-  if (ball > 0) returnStringArr.push(`${ball}볼`);
-  if (strike > 0) returnStringArr.push(`${strike}스트라이크`);
-
-  // 최종 문자열
-  // 값을 변경해야하므로 let으로 선언해야 함
-  let finalResultString = "";
-  if (returnStringArr.length === 0) {
-    finalResultString = "낫싱";
-  } else {
-    finalResultString = returnStringArr.join(" ");
-  }
+  const resultString = game.play(computerNumbers, userNumbers);
 
   // 반환 결과 출력
-  view.renderResult(finalResultString);
+  view.renderResult(resultString);
 });

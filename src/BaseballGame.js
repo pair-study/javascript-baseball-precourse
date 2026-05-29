@@ -18,19 +18,15 @@ export default function BaseballGame() {
       }
     }
 
-    /* 
-    문자열 변환은 Controller의 역할
-    const returnString = [];
-    if (ballCnt > 0) returnString.push(`${ballCnt}볼`);
-    if (strikeCnt > 0) returnString.push(`${strikeCnt}스트라이크`);
-    if (returnString.length === 0) {
+    // 문자열로 반환
+    const resultString = [];
+    if (ballCnt > 0) resultString.push(`${ballCnt}볼`);
+    if (strikeCnt > 0) resultString.push(`${strikeCnt}스트라이크`);
+    if (resultString.length === 0) {
       return "낫싱";
     } else {
-      return returnString.join(" ");
-    } */
-
-    // js에서는 return A,B 형태 사용 불가 - , 마지막 값만 평가 -> 객체로 묶어줘야 함.
-    return { strike: strikeCnt, ball: ballCnt };
+      return resultString.join(" ");
+    }
   };
 
   // 2. 정답값 생성 (랜덤)
