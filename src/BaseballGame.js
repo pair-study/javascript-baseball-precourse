@@ -2,7 +2,7 @@
 const DIGIT_COUNT = 3;
 const MIN_NUM = 1;
 const MAX_NUM = 9;
-const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
+export const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
 
 export default function BaseballGame() {
   // 1. 스트라이크, 볼, 낫싱 판별

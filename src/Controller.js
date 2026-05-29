@@ -1,5 +1,5 @@
 // 게임 객체 import
-import BaseballGame from "./BaseballGame.js";
+import BaseballGame, { ERROR_MESSAGE } from "./BaseballGame.js";
 import View from "./View.js";
 
 // 게임 객체 생성 및 뷰 인스턴스 생성
@@ -29,7 +29,7 @@ view.bindSubmitEvent(() => {
 
   // 유효값 검사 후 에러처리
   if (game.isVaild(userInputValue) === false) {
-    view.renderError("1~9까지의 수를 중복없이 3개 입력해주세요.");
+    view.renderError(ERROR_MESSAGE);
     return;
   }
   // 통과 시 게임 실행
