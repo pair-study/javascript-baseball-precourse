@@ -1,10 +1,16 @@
+// 매직넘버 상수화
+const DIGIT_COUNT = 3;
+const MIN_NUM = 1;
+const MAX_NUM = 9;
+const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
+
 export default function BaseballGame() {
   // 1. 스트라이크, 볼, 낫싱 판별
   this.play = function (computerInputNumbers, userInputNumbers) {
     let strikeCnt = 0;
     let ballCnt = 0;
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < DIGIT_COUNT; i++) {
       if (userInputNumbers[i] === computerInputNumbers[i]) {
         strikeCnt++;
       } else if (computerInputNumbers.includes(userInputNumbers[i])) {
@@ -31,8 +37,8 @@ export default function BaseballGame() {
   this.getResultNum = function () {
     const resultNumArr = [];
 
-    while (resultNumArr.length < 3) {
-      const randomNum = MissionUtils.Random.pickNumberInRange(1, 9);
+    while (resultNumArr.length < DIGIT_COUNT) {
+      const randomNum = MissionUtils.Random.pickNumberInRange(MIN_NUM, MAX_NUM);
       if (resultNumArr.includes(randomNum) === false) {
         resultNumArr.push(randomNum);
       }
@@ -43,20 +49,20 @@ export default function BaseballGame() {
   // 3. 유효값 판별
   this.isVaild = function (userInputNumbers) {
     // 1) 길이 검사
-    if (userInputNumbers.length !== 3) {
+    if (userInputNumbers.length !== DIGIT_COUNT) {
       return false;
     }
 
     // 2) 중복 검사
-    if (new Set(userInputNumbers).size !== 3) {
+    if (new Set(userInputNumbers).size !== DIGIT_COUNT) {
       return false;
     }
 
     // 3) 숫자 범위 검사
     for (let i = 0; i < userInputNumbers.length; i++) {
       if (
-        userInputNumbers[i] < 1 ||
-        userInputNumbers[i] > 9 ||
+        userInputNumbers[i] < MIN_NUM ||
+        userInputNumbers[i] > MAX_NUM ||
         isNaN(userInputNumbers[i])
       ) {
         return false;
