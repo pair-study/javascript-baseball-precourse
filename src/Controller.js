@@ -24,17 +24,21 @@ view.bindResetEvent(initGame);
 
 // 확인 버튼 클릭 이벤트 리스너
 view.bindSubmitEvent(() => {
-  // 문자열 배열로 바꿔주기
-  const userInputValue = view.getInputValue().split("").map(Number);
+  // 입력값 받아오기 (타입: 문자열)
+  const userInputValue = view.getInputValue();
 
   // 유효값 검사 후 에러처리
   if (game.isVaild(userInputValue) === false) {
     view.renderError(ERROR_MESSAGE);
     return;
   }
+
+  // 숫자 배열로 바꿔주기 (입력값 형식 가공)
+  const userNumbers = userInputValue.split("").map(Number);
+
   // 통과 시 게임 실행
   // 객체로 결과 받아옴
-  const { strike, ball } = game.play(computerNumbers, userInputValue);
+  const { strike, ball } = game.play(computerNumbers, userNumbers);
 
   // 받아온 숫자 데이터 기반 텍스트 조립
   const returnStringArr = [];

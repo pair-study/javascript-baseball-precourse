@@ -46,28 +46,20 @@ export default function BaseballGame() {
     return resultNumArr;
   };
 
-  // 3. 유효값 판별
-  this.isVaild = function (userInputNumbers) {
+  // 3. 유효값 판별 (userInputValue 타입: 문자열)
+  this.isVaild = function (userInputValue) {
     // 1) 길이 검사
-    if (userInputNumbers.length !== DIGIT_COUNT) {
+    if (userInputValue.length !== DIGIT_COUNT) {
       return false;
     }
 
-    // 2) 중복 검사
-    if (new Set(userInputNumbers).size !== DIGIT_COUNT) {
-      return false;
-    }
+    // 2. 숫자 범위 검사 (정규식)
+    if (!/^[1-9]+$/.test(userInputValue)) return false;
 
-    // 3) 숫자 범위 검사
-    for (let i = 0; i < userInputNumbers.length; i++) {
-      if (
-        userInputNumbers[i] < MIN_NUM ||
-        userInputNumbers[i] > MAX_NUM ||
-        isNaN(userInputNumbers[i])
-      ) {
-        return false;
-      }
-    }
-    return true;
+    // if (!/^[1-9]{3}$/.test(input)) return false;처럼
+    // 아예 정규식으로 길이와 숫자 범위를 한 번에 검사가 가능하긴 한데, 이렇게 되면 매직넘버가 돼서 DIGIT_COUNT를 상수화한 이유가 사라짐
+
+    // 3) 중복 제거 (Set)
+    return new Set(userInputValue.split("")).size === DIGIT_COUNT;
   };
 }
