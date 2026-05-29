@@ -41,7 +41,7 @@ view.bindSubmitEvent(() => {
 
   // 결과 출력
   if (game.isFinished(computerNumbers, userNumbers)) {
-    view.renderSuccess;
+    view.renderSuccess();
   } else {
     view.renderResult(resultString);
   }
