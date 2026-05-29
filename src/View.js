@@ -4,7 +4,7 @@ export default function View() {
   this.userInputNum = document.querySelector("#user-input");
   this.submitButton = document.querySelector("#submit");
   this.resultDiv = document.querySelector("#result");
-  this.reStartButton = document.querySelector("#game-restart-button");
+  this.restartButton = document.querySelector("#game-restart-button");
 
   // 유저 입력값 전달
   this.getInputValue = function () {
