@@ -5,30 +5,26 @@ export default class BaseballGameController {
   constructor() {
     this.game = new BaseballGame();
     this.view = new BaseballGameView();
+    this.computerInputNumbers = this.game.generateComputerInputNumbers();
   }
 
   // 이벤트 리스너 등록
   init() {
-    document.querySelector("#submit").addEventListener("click", () => {
-      this.onSubmit();
-    });
-    document
-      .querySelector("#game-restart-button")
-      .addEventListener("click", () => {
-        this.onRestart();
-      });
+    this.view.bindConfirmButton(() => this.onConfirm());
+    this.view.bindRestartButton(() => this.onRestart());
   }
 
   // 확인 버튼 클릭 시
-  onSubmit() {
-    const input = this.view.getUserInput();
+  onConfirm() {
+    const inputString = this.view.getUserInputString();
 
-    if (!this.game.isValidInput(input)) {
+    if (!this.game.isValidUserInputString(inputString)) {
       this.view.showError(ERROR_MESSAGE);
       return;
     }
 
-    const result = this.game.play(input);
+    const userInputNumbers = inputString.split("").map(Number);
+    const result = this.game.play(this.computerInputNumbers, userInputNumbers);
 
     this.view.showResult(result);
 
@@ -39,7 +35,9 @@ export default class BaseballGameController {
 
   // 재시작 버튼 클릭 시
   onRestart() {
-    this.game.reset();
-    this.view.reset();
+    this.computerInputNumbers = this.game.generateComputerInputNumbers();
+    this.view.clearInputString();
+    this.view.showResult("");
+    this.view.hideRestartButton();
   }
 }

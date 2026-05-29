@@ -2,16 +2,17 @@ export default class BaseballGameView {
   constructor() {
     this.$userInput = document.querySelector("#user-input");
     this.$result = document.querySelector("#result");
+    this.$confirmButton = document.querySelector("#confirm-button");
     this.$restartButton = document.querySelector("#game-restart-button");
   }
 
   // 사용자 입력값 읽기
-  getUserInput() {
+  getUserInputString() {
     return this.$userInput.value;
   }
 
   // 입력창 초기화
-  clearInput() {
+  clearInputString() {
     this.$userInput.value = "";
   }
 
@@ -23,6 +24,7 @@ export default class BaseballGameView {
   // 에러 표시
   showError(message) {
     alert(message);
+    this.clearInputString();
   }
 
   // 재시작 버튼 표시
@@ -35,10 +37,13 @@ export default class BaseballGameView {
     this.$restartButton.style.display = "none";
   }
 
-  // 화면 전체 초기화
-  reset() {
-    this.clearInput();
-    this.showResult("");
-    this.hideRestartButton();
+  // 확인 버튼 이벤트 바인딩
+  bindConfirmButton(handler) {
+    this.$confirmButton.addEventListener("click", handler);
+  }
+
+  // 재시작 버튼 이벤트 바인딩
+  bindRestartButton(handler) {
+    this.$restartButton.addEventListener("click", handler);
   }
 }
