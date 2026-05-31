@@ -93,6 +93,23 @@ document.querySelector("#app > button:first-child")
 
 **강예령**
 
+- 매직 넘버 상수화
+```js
+const DIGIT_COUNT = 3;
+const MIN_NUMBER = 1;
+const MAX_NUMBER = 9;
+export const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
+```
+
+- 초기화 로직을 `constructor()`에 명시적 배치
+```js
+constructor() {
+    this.$userInput = document.querySelector("#user-input");
+    this.$result = document.querySelector("#result");
+    this.$restartButton = document.querySelector("#game-restart-button");
+  }
+```
+
 **남유성**
 
 ### 벨로그 링크
