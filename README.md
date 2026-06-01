@@ -82,6 +82,23 @@ document.querySelector("#app > button:first-child")
 
 둘 다 화면에서 숨기고 공간을 차지하지 않는다는 공통점을 갖는다.
 
+- `hidden` 속성
+  - HTML 태그 자체에 부여하는 표준 속성이다.
+  - CSS 우선순위가 매우 낮다. 만약 CSS 파일에 해당 요소를 `display: flex;`나 `display: block;`으로 지정해 두었다면, `hidden` 속성을 주어도 무시되고 화면에 나타나는 버그가 발생하기 쉽다.
+- `style.display = "none"`
+  - 요소의 인라인 스타일을 직접 조작한다.
+  - CSS 속성이므로 우선순위가 높다.
+
+**가장 권장되는 방식**: CSS 클래스로 제어하기
+```js
+button.classList.add("hidden");
+button.classList.remove("hidden");
+```
+
+```css
+.hidden { display: none; }
+```
+
 
 **언제 뭘 쓸까?**
 
