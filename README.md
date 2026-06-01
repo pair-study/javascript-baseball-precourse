@@ -99,9 +99,6 @@ button.classList.remove("hidden");
 .hidden { display: none; }
 ```
 
-
-**언제 뭘 쓸까?**
-
 #### 3. `e.preventDefault()` vs `<button type="button">`
 
 `<form>` 안의 `<button>`은 기본값이 `type="submit"`이다. 그 이유는 원래 폼은 데이터를 서버로 제출하기 위해 만든 것이기 때문이다. 따라서, 버튼 클릭 시 form이 submit되면서 **페이지가 새로고침**되는 기본 동작이 발생한다. 
@@ -120,6 +117,15 @@ button.classList.remove("hidden");
 ### 인상 깊었던 코드
 
 **강예령**
+
+- 사용자 중심의 에러 핸들링: 입력창 초기화, 오토 포커스를 통한 UX 향상 및 재입력 유도
+```js
+this.renderError = function (errMessage) {
+  alert(errMessage);
+  this.$userInput.value = "";
+  this.$userInput.focus();
+};
+```
 
 **남유성**
 
