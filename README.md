@@ -103,8 +103,7 @@ document.querySelector("#app > button:first-child")
 
 **남유성**
 
-- 매직 넘버 상수화
-하드코딩 값 분리를 통한 의미 부여 및 재사용성 확보
+- 매직 넘버 상수화: 하드코딩 값 분리를 통한 의미 부여 및 재사용성 확보
 ```js
 const DIGIT_COUNT = 3;
 const MIN_NUMBER = 1;
@@ -112,8 +111,7 @@ const MAX_NUMBER = 9;
 export const ERROR_MESSAGE = "1~9 사이 서로 다른 숫자 3개를 입력하세요.";
 ```
 
-- 유효성 검증 로직
-문자열 특성과 정규식을 활용한 간결한 검증 조건 구성
+- 유효성 검증 로직: 문자열 특성과 정규식을 활용한 간결한 검증 조건 구성
 ```js
 isValidUserInputString(input) {
     if (input.length !== DIGIT_COUNT) return false;
