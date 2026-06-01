@@ -291,8 +291,67 @@ MVC 패턴 적용 과정에서 Model의 역할을 더 엄밀하게 정의하려�
 
 ### 달라진 점
 
-추후 작성 예정.
+**1. 아키텍처 구조**
+
+| 구분       | 과거 코드  | 현재 코드         |
+| ---------- | ---------- | ----------------- |
+| Model      | `model.js` | `BaseballGame.js` |
+| View       | `view.js`  | `View.js`         |
+| Controller | `index.js` | `Controller.js`   |
+
+과거 코드는 Controller 역할을 하는 `index.js`가 이벤트 등록, DOM 접근, 게임 로직 호출을 모두 담당했다. 현재 코드는 Controller를 `Controller.js`로 분리하여 `index.js` 없이 각 파일이 하나의 역할만 담당하는 구조로 변경했다.
+
+**2. Model 구현 방식**
+
+과거 `model.js`는 `isValidInput`, `scoreStrikeBall`, `judgeResult`, `makeComputerInput` 등의 함수를 각각 `export`하여 모듈 스코프 단위로 분리했다. 현재 `BaseballGame.js`는 생성자 함수 패턴을 사용하여 `play`, `getResultNum`, `isValid`, `isFinished` 메서드를 하나의 객체로 묶었다.
+
+**3. View 구현 방식**
+
+과거 코드의 View는 메서드만 모아놓은 객체 리터럴(`export default { ... }`) 방식으로, 메서드가 호출될 때마다 `document.getElementById`로 DOM을 매번 탐색했다. 현재 코드의 View는 생성자 함수로 인스턴스를 생성하고 `document.querySelector`로 DOM 요소를 최초 한 번만 탐색하여 `this.$userInput`처럼 인스턴스 속성으로 캐싱한다.
+
+**4. 유효성 검사 위치**
+
+과거 코드는 `model.js`의 `play()` 내부에서 유효성 검사를 수행하고 유효하지 않으면 `throw`로 에러를 던졌다. 현재 코드는 `isValid()` 메서드를 별도로 분리하고 Controller에서 호출하여 에러 처리 흐름을 명시적으로 제어한다.
+
+**5. 정답 생성 및 저장 방식**
+
+과거 코드는 `makeComputerInput()`으로 문자열 형태의 정답을 생성하고 클로저로 캡슐화했다. 현재 코드는 `getResultNum()`으로 숫자 배열 형태의 정답을 생성하고 Controller의 `let computerNumbers`에 저장한다.
+
+---
 
 ### 과거 코드에서 배운 점
 
-추후 작성 예정.
+**1. 정답 생성 변수의 클로저 캡슐화**
+
+```javascript
+// 수정 전: let으로 선언된 일반 변수
+let computerInput = makeComputerInput();
+
+// 수정 후: 즉시 실행 함수(IIFE)를 활용한 클로저 캡슐화
+const computerInput = (() => {
+  let value = makeComputerInput();
+  return {
+    get: () => value,
+    resetAnswer: () => {
+      value = makeComputerInput();
+    },
+  };
+})();
+
+const computerAnswer = computerInput.get();
+```
+
+과거 코드 리뷰를 통해 `let`으로 선언된 `computerInput`은 스코프 내의 어떤 함수든 자유롭게 값을 변경할 수 있어, 스코프가 넓어질수록 전역 변수와 유사하게 예기치 못한 값 변경에 취약해질 수 있다는 점을 배웠다. 과거 코드는 `index.js` 하나에서 이벤트 등록과 게임 흐름을 모두 처리하는 구조였기 때문에 모듈 스코프를 통한 캡슐화를 기대할 수 없었다. 이 때문에 즉시 실행 함수(IIFE)로 클로저를 직접 만들어 `value`를 외부에서 접근하거나 수정할 수 없도록 은닉하는 방식을 적용했다. 정답값은 게임 전반에 걸쳐 중요한 데이터이므로, 필요한 곳에서만 접근하고 그 외의 곳에서는 수정할 수 없도록 은닉하는 것이 적절하다. 이렇게 하면 의도치 않은 값 변경으로 인한 버그를 방지하고, 버그가 발생했을 때 원인의 범위를 좁히는 데도 유리하다.
+
+현재 코드에서는 Controller의 `let computerNumbers`에 정답을 저장하고 있다. ES6의 `import/export`를 사용하는 환경에서는 파일 하나하나가 독립적인 모듈로 동작하기 때문에, 이 변수는 전역 공간에 노출되는 것이 아니라 `Controller.js` 모듈 내부에 안전하게 격리된다. 다른 파일(`View.js`, `BaseballGame.js`)에서는 이 변수에 접근하거나 수정하는 것이 불가능하므로, 모듈 스코프 레벨의 캡슐화가 이미 이루어진 상태라고 볼 수 있다.
+
+**2. GitHub 코드 리뷰 반영 시 커밋 링크 남기는 방법**
+
+리뷰가 반영된 커밋 링크를 코멘트에 남기면 리뷰어가 어느 커밋에서 수정이 이루어졌는지 바로 확인할 수 있어 리뷰 과정이 효율적이다. 방법은 다음과 같다.
+
+1. 리뷰 내용을 반영한 후 커밋하고 푸시한다.
+2. GitHub 레포지토리에서 해당 커밋 페이지로 이동한다. (`Commits` 탭 → 해당 커밋 클릭)
+3. 브라우저 주소창의 URL을 복사한다. (형식: `https://github.com/{owner}/{repo}/commit/{hash}`)
+4. PR의 리뷰 코멘트에 답글을 남길 때 해당 URL을 함께 첨부한다.
+
+앞으로 리뷰를 받으면 반영 후 해당 커밋 링크를 코멘트에 남기는 방식을 실천해볼 예정이다.
